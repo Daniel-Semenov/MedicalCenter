@@ -3,6 +3,7 @@ using System.Security.Claims;
 using Authorization.Application.DTO_s;
 using Authorization.Application.Interfaces;
 using Authorization.Domain.Constants;
+using Authorization.Infrastructure.Db;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -42,6 +43,20 @@ public class AuthController : ControllerBase
         return Ok(result.Value);
     }
 
+
+    [AllowAnonymous]
+    [HttpPost("register-patient")]
+    public async Task<IActionResult> RegisterPatient(
+        RegisterRequest request, [FromServices] ApplicationDbContext db, CancellationToken cancellationToken)
+    {
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var result = await _authService.RegisterPatientAsync(request, cancellationToken);
+        if (result.IsFailure)
+            return StatusCode(result.Error!.StatusCode, result.Error);
+
+        await transaction.CommitAsync(cancellationToken);
+        return Ok(result.Value);
+    }
 
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequest request, CancellationToken cancellationToken)
@@ -85,7 +100,7 @@ public class AuthController : ControllerBase
         return Ok();
     }
     
-    [Authorize]
+    [AllowAnonymous]
     [HttpPost("refresh")]
     public async Task<IActionResult> Refresh(RefreshRequest request, CancellationToken cancellationToken)
     {
@@ -94,6 +109,7 @@ public class AuthController : ControllerBase
         return result.IsSuccess ? Ok(result.Value) : Unauthorized(result.Error);
     }
     
+    [Authorize(Roles = Roles.Admin)]
     [HttpPost("accounts/{accountId:guid}/roles")]
     public async Task<IActionResult> AddRole(
         Guid accountId,

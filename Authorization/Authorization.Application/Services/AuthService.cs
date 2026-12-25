@@ -1,6 +1,7 @@
 ﻿using Authorization.Application.DTO_s;
 using Authorization.Application.Interfaces;
 using Authorization.Domain.Entities;
+using Authorization.Domain.Constants;
 using Authorization.Shared.Common;
 using Authorization.Shared.Common.Errors;
 using MassTransit;
@@ -30,9 +31,13 @@ public class AuthService : IAuthService
         _accountRepository = accountRepository;
     }
 
-    public async Task<Result<AuthResponse>> RegisterAsync(
-        RegisterRequest dto,
-        CancellationToken cancellationToken = default)
+    public Task<Result<AuthResponse>> RegisterAsync(RegisterRequest dto, CancellationToken cancellationToken = default)
+        => RegisterAsync(dto, null, cancellationToken);
+
+    public Task<Result<AuthResponse>> RegisterPatientAsync(RegisterRequest dto, CancellationToken cancellationToken = default)
+        => RegisterAsync(dto, Roles.Patient, cancellationToken);
+
+    private async Task<Result<AuthResponse>> RegisterAsync(RegisterRequest dto, string? role, CancellationToken cancellationToken)
     {
         var existingAccount = await _userManager.FindByEmailAsync(dto.Email);
 
@@ -61,6 +66,13 @@ public class AuthService : IAuthService
 
             return Result<AuthResponse>.Failure(
                 AuthErrors.RegistrationFailed(message));
+        }
+
+        if (role is not null)
+        {
+            var assignment = await AddRoleAsync(account.Id, role, cancellationToken);
+            if (assignment.IsFailure)
+                return Result<AuthResponse>.Failure(assignment.Error!);
         }
 
         var tokens = await _tokenService.GenerateTokensAsync(account, cancellationToken);

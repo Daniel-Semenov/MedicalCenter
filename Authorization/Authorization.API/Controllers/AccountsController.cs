@@ -25,6 +25,14 @@ public class AccountsController : ControllerBase
         return result.ToActionResult();
     }
 
+    [HttpGet("{id:guid}/photo-url")]
+    public async Task<IActionResult> GetPhotoUrl(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _mediator.Send(new GetAccountPhotoUrlQuery { Id = id }, cancellationToken);
+
+        return result.ToActionResult();
+    }
+
     [HttpPut("{id:guid}/photo")]
     public async Task<IActionResult> UpdatePhoto(Guid id, IFormFile file, CancellationToken cancellationToken)
     {
@@ -39,6 +47,14 @@ public class AccountsController : ControllerBase
         };
 
         var result = await _mediator.Send(command, cancellationToken);
+
+        return result.ToActionResult();
+    }
+
+    [HttpDelete("{id:guid}/photo")]
+    public async Task<IActionResult> DeletePhoto(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _mediator.Send(new DeleteAccountPhotoCommand { AccountId = id }, cancellationToken);
 
         return result.ToActionResult();
     }
