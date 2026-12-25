@@ -1,0 +1,25 @@
+# Secrets and local environment
+.env
+.env.local
+.env.*.local
+
+# IDE and tooling
+.idea/
+.vs/
+.qwen/
+*.user
+*.sln.iml
+
+# Build artifacts
+bin/
+obj/
+node_modules/
+dist/
+logs/
+*.log
+
+# Coursework documents (kept locally, not part of the codebase)
+/*.docx
+/*.pdf
+/Mockups/
+/ПЗ_правки_лог_*.md
