@@ -8,14 +8,15 @@
     ports:
       - "5000:8000"
     environment:
+      - Jwt__SecretKey=${JWT_SECRET_KEY}
+      - Jwt__Issuer=AuthorizationService
+      - Jwt__Audience=AuthorizationClient
       - ASPNETCORE_ENVIRONMENT=Docker
       - ASPNETCORE_URLS=http://+:8000
       - Logging__LogLevel__Yarp=Debug
     depends_on:
       - appointments-api
       - authorization-api
-      - documents-api
-      - notifications-api
       - offices-api
       - profiles-api
       - services-api
@@ -133,6 +134,7 @@
       - RabbitMq__Password=${RABBITMQ_PASSWORD}
       - Documents__BaseUrl=http://documents-api:8000
       - ConnectionStrings__Redis=redis:6379
+      - RedisCache__ConnectionString=redis:6379
     restart: unless-stopped
     depends_on:
       postgres:
