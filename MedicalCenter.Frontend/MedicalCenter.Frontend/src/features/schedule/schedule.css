@@ -1,0 +1,121 @@
+.schedule-doctor-select {
+    max-width: 460px;
+    margin-bottom: 1rem;
+}
+
+.schedule-editor,
+.schedule-status {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.schedule-status,
+.schedule-editor {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+}
+
+.schedule-status .button {
+    justify-self: start;
+}
+
+.schedule-timezone {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 0.875rem;
+}
+
+.schedule-day {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.75fr) minmax(13rem, 2fr) auto;
+    align-items: start;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.schedule-day:first-child {
+    padding-top: 0;
+}
+
+.schedule-day__name {
+    margin: 0.65rem 0 0;
+    font-size: 0.95rem;
+}
+
+.schedule-day__empty {
+    color: var(--muted);
+    font-size: 0.9rem;
+    align-self: center;
+}
+
+.schedule-day__intervals {
+    display: grid;
+    gap: 0.45rem;
+    min-height: 2.6rem;
+}
+
+.schedule-interval {
+    display: grid;
+    grid-template-columns: minmax(0, 8rem) auto minmax(0, 8rem) auto;
+    align-items: center;
+    justify-content: start;
+    gap: 0.45rem;
+}
+
+.schedule-interval .input {
+    min-width: 0;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.875rem;
+}
+
+.schedule-remove {
+    padding-inline: 8px;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+    min-height: 2.25rem;
+    border: 1px solid var(--button-border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.schedule-remove:hover {
+    color: var(--text);
+    background: var(--accent-soft);
+}
+
+.schedule-remove:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.schedule-add {
+    white-space: nowrap;
+}
+
+.schedule-editor__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+    .schedule-day {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .schedule-day__intervals {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .schedule-add {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}

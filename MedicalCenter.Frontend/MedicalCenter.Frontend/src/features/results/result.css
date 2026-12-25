@@ -1,0 +1,47 @@
+.visit-result {
+    display: grid;
+    gap: 1rem;
+}
+
+.visit-result__appointment {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.85rem;
+    background: var(--accent-soft);
+}
+
+.visit-result__appointment span,
+.visit-result__state {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.visit-result .visit-result__form {
+    grid-template-columns: 1fr;
+}
+
+.visit-result textarea.input {
+    min-height: 5.25rem;
+    resize: vertical;
+}
+
+.visit-result__details {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+}
+
+.visit-result__details dt {
+    font-weight: 700;
+}
+
+.visit-result__details dd {
+    margin: 0.2rem 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.visit-result .dialog-actions {
+    flex-wrap: wrap;
+}
