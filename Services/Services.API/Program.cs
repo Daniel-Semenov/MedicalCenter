@@ -1,3 +1,4 @@
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Services.API.Middleware;
 using Services.Application.Extensions;
@@ -32,6 +33,9 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await db.Database.MigrateAsync();
+
+    var publishEndpoint = scope.ServiceProvider.GetRequiredService<IPublishEndpoint>();
+    await CatalogSeeder.SeedAsync(db, publishEndpoint);
 }
 
 app.MapControllers();
