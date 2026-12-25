@@ -1,6 +1,7 @@
 ﻿using MassTransit;
 using Microsoft.Extensions.Logging;
 using Messaging.Contracts.Events.Accounts;
+using Messaging.Contracts.Events.Patients;
 using Profiles.Application.Interfaces.Repositories;
 using Profiles.Domain.Entities;
 
@@ -44,7 +45,7 @@ public class AccountSyncConsumer :
             message.FirstName,
             message.LastName,
             message.MiddleName,
-            context.CancellationToken);
+            context);
 
         await _doctorRepository.SaveChangesAsync(context.CancellationToken);
     }
@@ -90,8 +91,9 @@ public class AccountSyncConsumer :
         string firstName,
         string lastName,
         string? middleName,
-        CancellationToken cancellationToken)
+        ConsumeContext<AccountCreated> context)
     {
+        var cancellationToken = context.CancellationToken;
         switch (role)
         {
             case "Doctor":
@@ -164,11 +166,20 @@ public class AccountSyncConsumer :
                         FirstName = firstName,
                         LastName = lastName,
                         MiddleName = middleName,
+                        Email = email,
                         IsLinkedToAccount = true,
                         IsActive = true
                     };
 
                     await _patientRepository.CreateAsync(patient, cancellationToken);
+                    await context.Publish(new PatientCreated
+                    {
+                        Id = patient.Id,
+                        Email = email,
+                        FirstName = firstName,
+                        LastName = lastName,
+                        MiddleName = middleName
+                    }, cancellationToken);
 
                     _logger.LogInformation(
                         "Patient profile created for AccountId: {AccountId}",

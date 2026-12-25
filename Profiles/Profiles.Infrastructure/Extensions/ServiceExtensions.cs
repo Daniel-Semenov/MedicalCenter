@@ -73,6 +73,7 @@ public static class ServiceExtensions
 
                 rabbitConfigurator.ReceiveEndpoint(MessagingQueueNames.AccountEvents, endpoint =>
                 {
+                    endpoint.UseEntityFrameworkOutbox<ApplicationDbContext>(context);
                     endpoint.ConfigureConsumer<AccountSyncConsumer>(context);
                 });
             });
