@@ -1,0 +1,103 @@
+# Keep the workstation's databases and other MedicalCenter stacks separate.
+services:
+  gateway:
+    container_name: !reset null
+    labels:
+      medicalcenter.local: integration
+    ports: !override
+      - "127.0.0.1:${MEDICALCENTER_GATEWAY_PORT:-5500}:8000"
+    volumes:
+      - type: bind
+        source: "${MEDICALCENTER_INTEGRATION_DIR:-./MedicalCenter.Frontend/integration}/appsettings.Docker.example.json"
+        target: /app/appsettings.Docker.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+  appointments-api:
+    container_name: !reset null
+    environment:
+      TimeSlotGeneration__CronSchedule: '${MEDICALCENTER_SLOT_CRON:-0 0 3 * * ?}'
+
+  authorization-api:
+    container_name: !reset null
+
+  documents-api:
+    container_name: !reset null
+    environment:
+      ApplicationOptions__MaxFileSizeBytes: '52428800'
+      ApplicationOptions__AllowedContentTypes__0: 'application/pdf'
+      ApplicationOptions__AllowedContentTypes__1: 'image/jpeg'
+      ApplicationOptions__AllowedContentTypes__2: 'image/png'
+      ApplicationOptions__AllowedContentTypes__3: 'application/msword'
+      ApplicationOptions__AllowedContentTypes__4: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      ApplicationOptions__AllowedContentTypes__5: 'application/vnd.ms-excel'
+      ApplicationOptions__AllowedContentTypes__6: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      ApplicationOptions__AllowedContentTypes__7: 'text/plain'
+      ApplicationOptions__AllowedExtensions__0: '.pdf'
+      ApplicationOptions__AllowedExtensions__1: '.jpg'
+      ApplicationOptions__AllowedExtensions__2: '.jpeg'
+      ApplicationOptions__AllowedExtensions__3: '.png'
+      ApplicationOptions__AllowedExtensions__4: '.doc'
+      ApplicationOptions__AllowedExtensions__5: '.docx'
+      ApplicationOptions__AllowedExtensions__6: '.xls'
+      ApplicationOptions__AllowedExtensions__7: '.xlsx'
+      ApplicationOptions__AllowedExtensions__8: '.txt'
+
+  notifications-api:
+    container_name: !reset null
+
+  offices-api:
+    container_name: !reset null
+    environment:
+      RedisCache__ConnectionString: redis:6379
+
+  profiles-api:
+    container_name: !reset null
+
+  services-api:
+    container_name: !reset null
+
+  postgres:
+    container_name: !reset null
+    labels:
+      medicalcenter.local: integration
+    ports: !reset []
+    volumes: !override
+      - postgres-data:/var/lib/postgresql/data
+      - type: bind
+        source: "${MEDICALCENTER_INTEGRATION_DIR:-./MedicalCenter.Frontend/integration}/init-databases.sql"
+        target: /docker-entrypoint-initdb.d/00-medicalcenter-databases.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d postgres"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+
+  mongodb:
+    container_name: !reset null
+    ports: !reset []
+
+  redis:
+    container_name: !reset null
+    ports: !reset []
+
+  rabbitmq:
+    container_name: !reset null
+    ports: !reset []
+
+  minio:
+    container_name: !reset null
+    # Vite proxies /media/ to 127.0.0.1:9000; keep the API port reachable from the host.
+    ports: !override
+      - "127.0.0.1:9000:9000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 3s
+      timeout: 5s
+      start_period: 10s
+      retries: 20
+

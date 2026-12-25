@@ -1,0 +1,16 @@
+name: solus-web
+services:
+  frontend:
+    build: .
+    ports:
+      - "127.0.0.1:${MEDICALCENTER_FRONTEND_PORT:-5175}:80"
+    environment:
+      MEDICALCENTER_GATEWAY_HOST: ${MEDICALCENTER_GATEWAY_HOST:-gateway:8000}
+      MEDICALCENTER_STORAGE_HOST: ${MEDICALCENTER_STORAGE_HOST:-minio:9000}
+    networks:
+      - medicalcenter
+    restart: unless-stopped
+networks:
+  medicalcenter:
+    external: true
+    name: ${MEDICALCENTER_DOCKER_NETWORK:-medicalcenter_default}
