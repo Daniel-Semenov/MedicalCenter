@@ -54,6 +54,10 @@ public class OfficeResponseFactory : IOfficeResponseFactory
             {
                 Id = office.Id,
                 FullAddress = $"{office.City}, {office.Street} {office.HouseNumber}/{office.OfficeNumber}",
+                City = office.City,
+                Street = office.Street,
+                HouseNumber = office.HouseNumber,
+                OfficeNumber = office.OfficeNumber,
                 IsActive = office.IsActive,
                 PhoneNumber = office.PhoneNumber,
                 PhotoUrl = office.PhotoDocumentId.HasValue &&
