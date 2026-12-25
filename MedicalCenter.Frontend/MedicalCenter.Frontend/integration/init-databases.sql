@@ -1,0 +1,7 @@
+CREATE DATABASE "AppointmentDb";
+CREATE DATABASE "AuthDb";
+CREATE DATABASE "DocumentsDb";
+CREATE DATABASE "NotificationHistoryDb";
+CREATE DATABASE "OfficesDbOutbox";
+CREATE DATABASE "ProfilesDb";
+CREATE DATABASE "ServicesDb";

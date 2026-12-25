@@ -1,0 +1,103 @@
+.admin-check-field {
+    grid-column: 1 / -1;
+    border: 1px solid var(--line, #d6e5e5);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0;
+}
+
+.admin-check-field legend {
+    padding: 0 6px;
+    font-size: 0.85rem;
+    color: var(--muted, #5b7474);
+}
+
+.admin-check-list {
+    display: grid;
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.admin-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+}
+
+.admin-hint {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    color: var(--muted, #5b7474);
+}
+
+.password-field {
+    position: relative;
+    display: block;
+}
+
+.password-field .input {
+    padding-inline-end: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    min-height: 31px;
+    transform: translateY(-50%);
+}
+
+.spec-service-rows {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.spec-service-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.spec-service-remove {
+    margin-bottom: 2px;
+}
+
+@media (max-width: 700px) {
+    .spec-service-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.staff-list {
+    display: grid;
+    gap: 12px;
+}
+
+.staff-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.staff-row-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.staff-row-main h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+}
+
+.staff-row-main p {
+    margin: 2px 0;
+    color: var(--muted, #5b7474);
+    font-size: 0.9rem;
+}
