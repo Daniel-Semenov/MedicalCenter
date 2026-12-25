@@ -18,6 +18,9 @@ dist/
 logs/
 *.log
 
+# Runtime user uploads
+**/wwwroot/uploads/
+
 # Coursework documents (kept locally, not part of the codebase)
 /*.docx
 /*.pdf
